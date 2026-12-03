@@ -1,0 +1,14 @@
+[Unit]
+Description=GPMLogin ChatGPT Web Auto-Login & FlareSolverr Adapter
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gpm-chatgpt-login
+EnvironmentFile=/opt/gpm-chatgpt-login/.env
+ExecStart=/opt/gpm-chatgpt-login/.venv/bin/python /opt/gpm-chatgpt-login/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
